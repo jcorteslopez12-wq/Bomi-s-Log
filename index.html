@@ -106,10 +106,16 @@
   .monitor { border: 1px solid var(--cocoa-mid); border-radius: 14px; overflow: hidden; background: var(--paper); }
   .monitor-top { padding: 6px 10px; font-size: 10px; background: var(--mint); display: flex; justify-content: space-between; }
   .monitor-screen {
-    aspect-ratio: 16 / 10; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 12px; text-align: center; font-size: 12px; color: var(--cocoa-mid);
+    position: relative;
+    aspect-ratio: 16 / 10;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 0; text-align: center; font-size: 12px; color: var(--cocoa-mid);
+    background: var(--paper); overflow: hidden;
   }
+  .monitor-frame { width: 100%; height: 100%; border: 0; display: block; }
   .monitor-bot { padding: 5px 10px; font-size: 10px; color: var(--cocoa-mid); border-top: 1px solid var(--rule); }
+  .monitor-bot a { color: var(--cocoa); font-weight: 700; text-decoration: none; }
+  .monitor-bot a:hover { text-decoration: underline; }
 
   .queue { display: flex; flex-direction: column; gap: 6px; }
   .queue-btn {
@@ -178,7 +184,6 @@
     padding: 8px 11px; border: 1px solid var(--cocoa-mid); border-radius: 12px; background: var(--paper); font-size: 12px;
   }
 
-  /* Admin Only panel */
   .admin-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
   .admin-box { border: 1px solid var(--rule); border-radius: 14px; padding: 12px; background: var(--paper); margin-bottom: 10px; }
   .admin-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
@@ -261,7 +266,9 @@
           </div>
           <div class="monitor">
             <div class="monitor-top"><span>Media Player</span><span id="pl-label">TOP 10</span></div>
-            <div class="monitor-screen"><strong id="pl-title">Select a clip from Next</strong><span id="pl-artist"></span></div>
+            <div class="monitor-screen" id="monitor-screen">
+              <strong id="pl-title">Select a clip from Next</strong><span id="pl-artist"></span>
+            </div>
             <div class="monitor-bot" id="pl-status">Ready</div>
           </div>
           <div class="queue">
@@ -342,7 +349,6 @@
   </footer>
 </div>
 
-<!-- Modal Password escondida -->
 <div class="modal" id="pass-modal">
   <div class="sheet" style="max-width:320px;">
     <div class="sheet-top"><span>Admin Only</span><button type="button" class="chip" id="close-pass">x</button></div>
@@ -354,7 +360,6 @@
   </div>
 </div>
 
-<!-- Panel centralizado Admin Only -->
 <div class="modal" id="admin-modal">
   <div class="sheet">
     <div class="sheet-top">
@@ -377,7 +382,6 @@
   </div>
 </div>
 
-<!-- Modal Reseña -->
 <div class="modal" id="review-modal">
   <div class="sheet" style="max-width:440px;">
     <div class="sheet-top"><span>Album Review</span><button type="button" class="chip" id="close-review">x</button></div>
@@ -385,7 +389,6 @@
   </div>
 </div>
 
-<!-- Modal Gallery -->
 <div class="modal" id="gallery-modal">
   <div class="sheet" style="max-width:440px;">
     <div class="sheet-top"><span>Gallery</span><button type="button" class="chip" id="close-gallery">Back to log</button></div>
@@ -398,7 +401,6 @@
   </div>
 </div>
 
-<!-- Modal Perfil -->
 <div class="modal" id="profile-modal">
   <div class="sheet" style="max-width:420px;">
     <div class="sheet-top"><span>Profile Card</span><button type="button" class="chip" id="close-profile">x</button></div>
@@ -424,7 +426,7 @@
     general: 'bomi_general_v1',
     reviews: 'bomi_reviews_v1',
     favs: 'bomi_favs_v1',
-    mvs: 'bomi_mvs_v1',
+    mvs: 'bomi_mvs_v2',
     gallery: 'bomi_gallery_v1',
     playlists: 'bomi_spotify_playlists_v1'
   };
@@ -458,9 +460,36 @@
   };
 
   const DEFAULT_MVS = {
-    top10: { label: 'TOP 10', tracks: [{ title: 'Hollow', artist: 'Stray Kids' }, { title: 'Cosmic', artist: 'Red Velvet' }, { title: 'STUNNER', artist: 'Ten' }] },
-    reviewed: { label: 'REVIEWED', tracks: [{ title: 'Ruby', artist: 'Jennie' }, { title: 'Tilt', artist: 'Irene & Seulgi' }, { title: 'poppop', artist: 'NCT Wish' }] },
-    recs: { label: 'RECS', tracks: [{ title: 'Monstruo', artist: 'Cami' }, { title: 'Estrechez de corazón', artist: 'Los Prisioneros' }, { title: 'Air', artist: 'Yeji' }] }
+    top10: {
+      label: 'TOP 10',
+      listId: 'PLFSbfecuhyV4',
+      url: 'https://youtube.com/playlist?list=PLFSbfecuhyV4&si=OHMVutzy90RfPOo3',
+      tracks: [
+        { title: 'Hollow', artist: 'Stray Kids' },
+        { title: 'Cosmic', artist: 'Red Velvet' },
+        { title: 'STUNNER', artist: 'Ten' }
+      ]
+    },
+    reviewed: {
+      label: 'REVIEWED',
+      listId: 'PLQwiEDJG9W08nWAQbwh507ltxaD6YlZbG',
+      url: 'https://youtube.com/playlist?list=PLQwiEDJG9W08nWAQbwh507ltxaD6YlZbG&si=rLpe_URcmWFXTp19',
+      tracks: [
+        { title: 'Ruby', artist: 'Jennie' },
+        { title: 'Tilt', artist: 'Irene & Seulgi' },
+        { title: 'poppop', artist: 'NCT Wish' }
+      ]
+    },
+    recs: {
+      label: 'RECS',
+      listId: 'PLbqsfrRlxVCk',
+      url: 'https://youtube.com/playlist?list=PLbqsfrRlxVCk&si=_SpV4kEPUMBFP1XV',
+      tracks: [
+        { title: 'Monstruo', artist: 'Cami' },
+        { title: 'Estrechez de corazón', artist: 'Los Prisioneros' },
+        { title: 'Air', artist: 'Yeji' }
+      ]
+    }
   };
 
   let generalData = JSON.parse(localStorage.getItem(KEYS.general) || 'null') || { ...DEFAULT_GENERAL };
@@ -486,7 +515,6 @@
   }
   applyGeneral();
 
-  // Password -> Admin Only
   const passModal = document.getElementById('pass-modal');
   const adminModal = document.getElementById('admin-modal');
   document.getElementById('secret-admin').onclick = () => {
@@ -689,7 +717,6 @@
   window.admDelFav = (cat, i) => { favsData[cat].splice(i, 1); localStorage.setItem(KEYS.favs, JSON.stringify(favsData)); renderFavTab(activeFavTab); renderAdminPanel(); };
   window.admDelMv = (cat, i) => { mvsData[cat].tracks.splice(i, 1); localStorage.setItem(KEYS.mvs, JSON.stringify(mvsData)); renderPlaylist(activeMvKey); renderAdminPanel(); };
 
-  // Reviews
   const revListEl = document.getElementById('recent-reviews-list');
   const reviewsGridEl = document.getElementById('reviews-grid');
   let revFilterMode = 'all';
@@ -743,7 +770,6 @@
   }
   document.getElementById('close-review').onclick = () => revModal.classList.remove('open');
 
-  // iPod Spotify
   function toSpotifyEmbedUrl(rawUrl) {
     try {
       const u = new URL(rawUrl);
@@ -787,7 +813,6 @@
   document.getElementById('ipod-menu').onclick = () => { document.getElementById('ipod-status').textContent = 'Select a playlist'; };
   renderPlaylistList(); selectPlaylist(0, false);
 
-  // Gallery
   const galleryModal = document.getElementById('gallery-modal');
   const galleryGrid = document.getElementById('gallery-grid');
   function renderGallery() {
@@ -805,12 +830,10 @@
     gallery.unshift({ url, caption }); localStorage.setItem(KEYS.gallery, JSON.stringify(gallery)); e.target.reset(); renderGallery();
   };
 
-  // Profile
   const profileModal = document.getElementById('profile-modal');
   document.getElementById('avatar-btn').onclick = () => profileModal.classList.add('open');
   document.getElementById('close-profile').onclick = () => profileModal.classList.remove('open');
 
-  // My Favs
   const favDrawer = document.getElementById('fav-drawer');
   const favToggle = document.getElementById('fav-toggle');
   const favContent = document.getElementById('fav-content');
@@ -828,27 +851,55 @@
   document.querySelectorAll('.fav-subtab').forEach((btn) => { btn.onclick = () => { document.querySelectorAll('.fav-subtab').forEach((b) => b.classList.remove('active')); btn.classList.add('active'); renderFavTab(btn.dataset.fav); }; });
   renderFavTab('stan');
 
-  // MV Highlights
   const queueList = document.getElementById('queue-list');
+  const monitorScreen = document.getElementById('monitor-screen');
   let activeMvKey = 'top10';
-  function renderPlaylist(key) {
+
+  function buildYtEmbedUrl(listId, index = 0, autoplay = false) {
+    const params = new URLSearchParams({
+      list: listId,
+      listType: 'playlist',
+      index: String(index),
+      autoplay: autoplay ? '1' : '0'
+    });
+    return `https://www.youtube.com/embed/videoseries?${params.toString()}`;
+  }
+
+  function renderPlaylist(key, trackIndex = 0, autoplay = false) {
     activeMvKey = key;
-    const data = mvsData[key];
+    const data = mvsData[key] || DEFAULT_MVS[key];
+    const listId = data.listId || DEFAULT_MVS[key]?.listId || '';
+    const plUrl = data.url || DEFAULT_MVS[key]?.url || '#';
+
     document.getElementById('pl-label').textContent = data.label;
+    monitorScreen.innerHTML = listId
+      ? `<iframe class="monitor-frame" src="${buildYtEmbedUrl(listId, trackIndex, autoplay)}" title="${data.label}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>`
+      : `<strong id="pl-title">Select a clip from Next</strong><span id="pl-artist"></span>`;
+
     queueList.innerHTML = '';
-    data.tracks.forEach((t, i) => {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'queue-btn';
+    (data.tracks || []).forEach((t, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'queue-btn' + (i === trackIndex ? ' playing' : '');
       b.innerHTML = `<span class="dot-thumb"></span><span><strong>${t.title}</strong><br><small>${t.artist}</small></span>`;
       b.onclick = () => {
-        queueList.querySelectorAll('.queue-btn').forEach((x) => x.classList.remove('playing')); b.classList.add('playing');
-        document.getElementById('pl-title').textContent = t.title; document.getElementById('pl-artist').textContent = t.artist;
-        document.getElementById('pl-status').textContent = `Playing ${i + 1}/${data.tracks.length} · ${data.label}`;
+        renderPlaylist(key, i, true);
+        document.getElementById('pl-status').innerHTML = `Playing ${i + 1}/${data.tracks.length} · <a href="${plUrl}" target="_blank" rel="noopener">YouTube</a>`;
       };
       queueList.appendChild(b);
     });
+
+    document.getElementById('pl-status').innerHTML = `${data.label} · <a href="${plUrl}" target="_blank" rel="noopener">Open playlist</a>`;
   }
-  document.querySelectorAll('.tab').forEach((tab) => { tab.onclick = () => { document.querySelectorAll('.tab').forEach((x) => x.classList.remove('active')); tab.classList.add('active'); renderPlaylist(tab.dataset.playlist); }; });
-  renderPlaylist('top10');
+
+  document.querySelectorAll('.tab').forEach((tab) => {
+    tab.onclick = () => {
+      document.querySelectorAll('.tab').forEach((x) => x.classList.remove('active'));
+      tab.classList.add('active');
+      renderPlaylist(tab.dataset.playlist, 0, false);
+    };
+  });
+  renderPlaylist('top10', 0, false);
 </script>
 <script async src="https://www.tiktok.com/embed.js"></script>
 </body>
