@@ -119,10 +119,23 @@
     color: var(--cocoa-mid);
   }
 
-  .log-row { padding: 7px 0; border-bottom: 1px dashed var(--rule-warm); font-size: 12px; }
+  .log-row {
+    width: 100%;
+    appearance: none;
+    background: transparent;
+    border: 0;
+    text-align: left;
+    padding: 8px 4px;
+    border-bottom: 1px dashed var(--rule-warm);
+    font-size: 12px;
+    cursor: pointer;
+    display: block;
+    border-radius: 8px;
+  }
+  .log-row:hover { background: var(--cream); }
   .log-row:last-child { border-bottom: 0; }
   .log-meta { display: flex; justify-content: space-between; font-size: 10px; color: var(--cocoa-mid); }
-  .log-score { background: var(--mint); padding: 0 6px; border-radius: 999px; color: var(--cocoa); }
+  .log-score { background: var(--mint); padding: 0 6px; border-radius: 999px; color: var(--cocoa); font-weight: 700; }
   .log-song { font-weight: 700; margin-top: 2px; }
 
   .player-area {
@@ -177,23 +190,16 @@
     font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cocoa-mid);
   }
   .fav-toggle:hover { color: var(--cocoa); }
-
-  .fav-line {
-    display: flex; justify-content: space-between; gap: 8px;
-    padding: 7px 0; border-bottom: 1px solid var(--rule); font-size: 11px;
-  }
+  .fav-line { display: flex; justify-content: space-between; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--rule); font-size: 11px; }
   .fav-line:last-child { border-bottom: 0; }
-
   .fav-drawer { display: none; margin-top: 8px; padding-top: 10px; border-top: 1.5px solid var(--mint); }
   .fav-drawer.open { display: block; }
-
   .fav-subtabs { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
   .fav-subtab {
     appearance: none; border: 1.5px solid var(--cream); background: var(--paper);
     border-radius: 999px; padding: 4px 9px; font-size: 10px; cursor: pointer;
   }
   .fav-subtab.active { background: var(--cream); border-color: var(--cream); font-weight: 700; }
-
   .fav-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .fav-card { text-align: center; font-size: 10px; }
   .fav-photo {
@@ -215,54 +221,107 @@
     padding: 6px; text-align: center; font-size: 10px; gap: 3px;
   }
 
-  .foot { margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--rule-warm); text-align: center; font-size: 10px; color: var(--cocoa-mid); }
+  .foot {
+    margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--rule-warm);
+    text-align: center; font-size: 10px; color: var(--cocoa-mid);
+  }
+  .secret-dot {
+    appearance: none; background: transparent; border: 0; color: var(--rule-warm);
+    cursor: pointer; font-size: 12px; padding: 0 4px;
+  }
+  .secret-dot:hover { color: var(--cocoa); }
 
+  /* Modales */
   .modal { display: none; position: fixed; inset: 0; background: rgba(104, 79, 72, 0.25); align-items: center; justify-content: center; padding: 14px; z-index: 200; }
   .modal.open { display: flex; }
-  .sheet { width: 100%; max-width: 390px; background: var(--paper); border: 1.5px solid var(--cocoa); border-radius: 18px; padding: 16px; }
+  .sheet {
+    width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto;
+    background: var(--paper); border: 1.5px solid var(--cocoa); border-radius: 18px; padding: 16px;
+  }
   .sheet-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; margin-bottom: 12px; }
   .sheet form { display: flex; flex-direction: column; gap: 8px; }
-  .sheet input[type="text"], .sheet input[type="file"], .sheet textarea {
+  .sheet input[type="text"], .sheet input[type="url"], .sheet input[type="password"], .sheet textarea {
     padding: 8px 11px; border: 1px solid var(--cocoa-mid); border-radius: 12px; background: var(--paper); font-size: 12px;
   }
 
-  .profile-head {
-    display: flex; gap: 12px; align-items: center;
-    padding-bottom: 12px; border-bottom: 1px solid var(--rule);
+  /* Mezcla 2da y 3ra imagen para la reseña */
+  .rev-sheet {
+    background: var(--cream);
+    border: 1.5px solid var(--cocoa);
+    border-radius: 18px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
   }
-  .profile-pic {
-    width: 72px; height: 72px; border-radius: 16px; border: 1.5px solid var(--cocoa);
-    object-fit: cover; background: var(--mint); flex: 0 0 auto;
+  .rev-top-grid {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 10px;
+    align-items: stretch;
   }
-  .profile-handle { font-size: 11px; color: var(--cocoa-mid); }
-  .profile-name { margin: 2px 0; font-size: 15px; font-weight: 700; }
-  .profile-bio { margin: 10px 0; font-size: 11px; line-height: 1.5; color: var(--cocoa); }
-  .profile-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-  .profile-meta {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
-    padding: 10px; background: var(--cream); border-radius: 12px; font-size: 10px; margin-bottom: 12px;
+  .rev-spine {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    border-left: 1.5px solid var(--cocoa);
+    padding-left: 4px;
   }
-  .profile-meta strong { display: block; font-size: 12px; margin-top: 2px; }
-  .profile-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
-
-  .tt-embed-wrap {
-    border: 1px solid var(--rule);
-    border-radius: 14px;
-    overflow: hidden;
+  .rev-panel {
     background: var(--paper);
-    padding: 4px;
+    border-radius: 14px;
+    padding: 10px;
+    border: 1px solid var(--rule);
+  }
+  .rev-meta-mini { display: flex; justify-content: space-between; font-size: 10px; color: var(--cocoa-mid); margin-bottom: 6px; }
+  .rev-cover {
+    width: 100%; aspect-ratio: 1 / 1; object-fit: cover;
+    border-radius: 10px; background: var(--mint); display: block; margin-bottom: 6px;
+  }
+  .rev-title { font-size: 13px; font-weight: 700; }
+  .rev-artist { font-size: 11px; color: var(--cocoa-mid); }
+  .rev-tracklist { list-style: none; margin: 6px 0 0; padding: 0; font-size: 11px; display: flex; flex-direction: column; gap: 5px; }
+  .rev-tracklist li::before { content: "✦ "; color: var(--cocoa-mid); }
+  .rev-swatches { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+  .rev-swatch { height: 22px; border-radius: 6px; border: 1px solid var(--rule); }
+  .rev-bottom {
+    background: var(--paper);
+    border-radius: 14px;
+    padding: 12px;
+    border: 1px solid var(--rule);
+  }
+  .rev-bottom-head { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 700; margin-bottom: 6px; }
+  .rev-score-badge {
+    width: 44px; height: 44px; border-radius: 999px; background: var(--mint);
+    border: 1.5px dashed var(--cocoa); display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; flex: 0 0 auto;
   }
 
-  .owner { display: none; position: fixed; bottom: 12px; right: 12px; background: var(--paper); border: 1px solid var(--cocoa); border-radius: 999px; padding: 5px 10px; font-size: 10px; gap: 6px; z-index: 99; }
-  .owner.show { display: flex; align-items: center; }
-  #avatar-input { display: none; }
+  /* Galería por links */
+  .gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+  .gallery-item { border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; background: var(--paper); }
+  .gallery-item img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
+  .gallery-cap { padding: 6px 8px; font-size: 10px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+
+  .profile-head { display: flex; gap: 12px; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--rule); margin-bottom: 12px; }
+  .profile-pic { width: 72px; height: 72px; border-radius: 16px; border: 1.5px solid var(--cocoa); object-fit: cover; background: var(--mint); }
+  .tt-embed-wrap { border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; background: var(--paper); padding: 4px; }
+  .admin-banner { display: none; margin-bottom: 12px; padding: 8px 12px; border-radius: 12px; background: var(--mint); font-size: 11px; justify-content: space-between; align-items: center; }
+  .admin-banner.show { display: flex; }
 
   @media (max-width: 840px) {
     .columns { grid-template-columns: 1fr; }
     .columns > .col:nth-child(2) { padding: 18px 0; border-left: 0; border-right: 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
     .fav-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
-  @media (max-width: 620px) {
+  @media (max-width: 560px) {
+    .rev-top-grid { grid-template-columns: 22px minmax(0, 1fr); }
+    .rev-panel:last-child { grid-column: 1 / -1; }
     .player-area { grid-template-columns: 1fr; }
     .tabs { flex-direction: row; justify-content: space-around; }
     .strip-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -272,17 +331,22 @@
 <body>
 
 <div class="wrap">
+  <div class="admin-banner" id="admin-banner">
+    <span>Admin mode unlocked</span>
+    <button type="button" class="chip" id="lock-admin">Lock</button>
+  </div>
+
   <header class="header">
     <button type="button" class="avatar" id="avatar-btn" title="Open profile card">
       <img id="avatar-img" src="assets/hachiware-default.png" alt="Avatar">
     </button>
     <div class="deco-strip">
       <div>
-        <div class="deco-kicker">mini-game</div>
-        <h2 class="deco-title">PC Deco</h2>
-        <p class="deco-sub">Decorate photocards</p>
+        <div class="deco-kicker">photo archive</div>
+        <h2 class="deco-title">Gallery</h2>
+        <p class="deco-sub">Add images by link</p>
       </div>
-      <button type="button" class="chip solid" id="open-pc">PLAY!</button>
+      <button type="button" class="chip solid" id="open-gallery">OPEN</button>
     </div>
   </header>
 
@@ -297,10 +361,11 @@
   <main class="columns">
     <div class="col">
       <section>
-        <h3 class="section-label">Recent Reviews</h3>
-        <div class="log-row"><div class="log-meta"><span>12.20.26</span><span class="log-score">9.4</span></div><div class="log-song">Hollow</div><div>Stray Kids</div></div>
-        <div class="log-row"><div class="log-meta"><span>12.18.26</span><span class="log-score">9.1</span></div><div class="log-song">Cosmic</div><div>Red Velvet</div></div>
-        <div class="log-row"><div class="log-meta"><span>12.15.26</span><span class="log-score">8.9</span></div><div class="log-song">STUNNER</div><div>Ten</div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h3 class="section-label">Recent Reviews</h3>
+          <button type="button" class="chip" id="add-review-btn" style="display:none;margin-bottom:10px;">+ New</button>
+        </div>
+        <div id="recent-reviews-list"></div>
       </section>
 
       <section id="stats">
@@ -318,13 +383,11 @@
             <button type="button" class="tab" data-playlist="reviewed"><span class="folder"></span><span class="tab-word">Reviewe<br>d</span></button>
             <button type="button" class="tab" data-playlist="recs"><span class="folder"></span><span class="tab-word">Recs</span></button>
           </div>
-
           <div class="monitor">
             <div class="monitor-top"><span>Media Player</span><span id="pl-label">TOP 10</span></div>
             <div class="monitor-screen"><strong id="pl-title">Select a clip from Next</strong><span id="pl-artist"></span></div>
             <div class="monitor-bot" id="pl-status">Ready</div>
           </div>
-
           <div class="queue">
             <div style="font-size:10px;color:var(--cocoa-mid);">Next</div>
             <div id="queue-list" class="queue"></div>
@@ -362,7 +425,6 @@
         <div class="fav-line"><span>Ult Group</span><strong>Stray Kids</strong></div>
         <div class="fav-line"><span>Bias</span><strong>Lee Know</strong></div>
         <div class="fav-line"><span>Fav Era</span><strong>合 (HOP)</strong></div>
-
         <div class="fav-drawer" id="fav-drawer">
           <div class="fav-subtabs" role="tablist">
             <button type="button" class="fav-subtab active" data-fav="stan">Stan list</button>
@@ -377,58 +439,90 @@
     </div>
   </main>
 
-  <footer class="foot">bomi_log.net</footer>
+  <footer class="foot">
+    bomi_log.net <button type="button" class="secret-dot" id="secret-admin" title="Admin">·</button>
+  </footer>
 </div>
 
-<div class="modal" id="profile-modal">
-  <div class="sheet" style="max-width:420px;max-height:88vh;overflow-y:auto;">
+<!-- Modal Reseña (mezcla 2da y 3ra imagen) -->
+<div class="modal" id="review-modal">
+  <div class="sheet">
     <div class="sheet-top">
-      <span>Profile Card</span>
-      <button type="button" class="chip" id="close-profile">x</button>
-    </div>
-    <div class="profile-head">
-      <img id="profile-pic" class="profile-pic" src="assets/hachiware-default.png" alt="Avatar">
-      <div>
-        <div class="profile-handle">@bomiii2</div>
-        <h2 class="profile-name" id="profile-name">Bomi</h2>
-        <div class="profile-handle">Music log &amp; zine</div>
+      <span>Album Review</span>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="chip" id="edit-review-btn" style="display:none;">Edit</button>
+        <button type="button" class="chip" id="close-review">x</button>
       </div>
     </div>
-    <p class="profile-bio" id="profile-bio">K-pop &amp; pop album reviews, monthly logs, and themed playlists on a 1–10 decimal scale.</p>
-    <div class="profile-tags">
-      <span class="chip mint">K-pop &amp; Pop</span>
-      <span class="chip">1–10 scale</span>
-      <span class="chip">500+ tracks</span>
-    </div>
-    <div class="profile-meta">
-      <div><span>Ult</span><strong>Stray Kids</strong></div>
-      <div><span>Bias</span><strong>Lee Know</strong></div>
-    </div>
-
-    <div class="tt-embed-wrap">
-      <blockquote class="tiktok-embed"
-        cite="https://www.tiktok.com/@bomiii2?_r=1&_t=ZS-9CO0vleS4Od"
-        data-unique-id="bomiii2"
-        data-embed-type="creator"
-        style="max-width:100%;min-width:260px;margin:0 auto;">
-        <section>
-          <a target="_blank" rel="noopener" href="https://www.tiktok.com/@bomiii2?_r=1&_t=ZS-9CO0vleS4Od">@bomiii2</a>
-        </section>
-      </blockquote>
-    </div>
-
-    <div class="profile-actions" style="margin-top:12px;">
-      <a class="chip solid" href="https://www.tiktok.com/@bomiii2?_r=1&_t=ZS-9CO0vleS4Od" target="_blank" rel="noopener">Open @bomiii2 on TikTok</a>
-      <button type="button" class="chip" id="profile-edit-toggle" style="display:none;">Edit bio</button>
-    </div>
-    <form id="profile-edit-form" style="display:none;margin-top:10px;">
-      <input type="text" id="edit-name" placeholder="Display name">
-      <textarea id="edit-bio" rows="2" placeholder="Short bio"></textarea>
-      <button type="submit" class="chip solid">Save</button>
+    <div id="review-detail-view"></div>
+    <form id="review-edit-form" style="display:none;margin-top:10px;">
+      <input type="text" id="rev-f-date" placeholder="Date (12.20.26)" required>
+      <input type="text" id="rev-f-num" placeholder="N° (#1)" required>
+      <input type="text" id="rev-f-album" placeholder="Album / Title" required>
+      <input type="text" id="rev-f-artist" placeholder="Artist" required>
+      <input type="text" id="rev-f-score" placeholder="Score (9.4)" required>
+      <input type="url" id="rev-f-cover" placeholder="Cover image URL">
+      <textarea id="rev-f-tracks" rows="4" placeholder="Tracklist (one per line)"></textarea>
+      <textarea id="rev-f-comment" rows="3" placeholder="Comment"></textarea>
+      <button type="submit" class="chip solid">Save review</button>
     </form>
   </div>
 </div>
 
+<!-- Modal Gallery por links -->
+<div class="modal" id="gallery-modal">
+  <div class="sheet">
+    <div class="sheet-top">
+      <span>Gallery</span>
+      <button type="button" class="chip" id="close-gallery">Back to log</button>
+    </div>
+    <form id="gallery-form">
+      <input type="url" id="gal-url" placeholder="https://... image link" required>
+      <input type="text" id="gal-caption" placeholder="Caption (optional)">
+      <button type="submit" class="chip solid">Add link</button>
+    </form>
+    <div class="gallery-grid" id="gallery-grid"></div>
+  </div>
+</div>
+
+<!-- Modal Perfil + TikTok -->
+<div class="modal" id="profile-modal">
+  <div class="sheet">
+    <div class="sheet-top"><span>Profile Card</span><button type="button" class="chip" id="close-profile">x</button></div>
+    <div class="profile-head">
+      <img id="profile-pic" class="profile-pic" src="assets/hachiware-default.png" alt="Avatar">
+      <div>
+        <div style="font-size:11px;color:var(--cocoa-mid);">@bomiii2</div>
+        <h2 style="margin:2px 0;font-size:15px;" id="profile-name">Bomi</h2>
+      </div>
+    </div>
+    <div class="tt-embed-wrap">
+      <blockquote class="tiktok-embed"
+        cite="https://www.tiktok.com/@bomiii2?_r=1&_t=ZS-9CO0vleS4Od"
+        data-unique-id="bomiii2" data-embed-type="creator"
+        style="max-width:100%;min-width:260px;margin:0 auto;">
+        <section><a target="_blank" rel="noopener" href="https://www.tiktok.com/@bomiii2?_r=1&_t=ZS-9CO0vleS4Od">@bomiii2</a></section>
+      </blockquote>
+    </div>
+    <div style="margin-top:12px;">
+      <a class="chip solid" href="https://www.tiktok.com/@bomiii2?_r=1&_t=ZS-9CO0vleS4Od" target="_blank" rel="noopener">Open @bomiii2 on TikTok</a>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Password escondida -->
+<div class="modal" id="pass-modal">
+  <div class="sheet" style="max-width:320px;">
+    <div class="sheet-top"><span>Unlock</span><button type="button" class="chip" id="close-pass">x</button></div>
+    <form id="pass-form">
+      <input type="password" id="pass-input" placeholder="Password" required>
+      <button type="submit" class="chip solid">Enter</button>
+      <div id="pass-msg" style="font-size:11px;text-align:center;"></div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal Request -->
 <div class="modal" id="req-modal">
   <div class="sheet">
     <div class="sheet-top"><span>Request</span><button type="button" class="chip" id="close-req">x</button></div>
@@ -443,150 +537,254 @@
   </div>
 </div>
 
-<div class="modal" id="pc-modal">
-  <div class="sheet">
-    <div class="sheet-top"><span>PC Deco</span><button type="button" class="chip" id="close-pc">x</button></div>
-    <div style="display:flex;flex-direction:column;gap:8px;">
-      <input type="file" id="pc-file" accept="image/*">
-      <div style="display:flex;gap:6px;">
-        <button type="button" class="chip" onclick="addSt('*')">*</button>
-        <button type="button" class="chip" onclick="addSt('o')">o</button>
-        <button type="button" class="chip" onclick="addSt('+')">+</button>
-      </div>
-      <div id="pc-stage" style="position:relative;height:210px;border:1px solid var(--cocoa-mid);border-radius:14px;background:var(--paper);overflow:hidden;"></div>
-    </div>
-  </div>
-</div>
-
-<input type="file" id="avatar-input" accept="image/*">
-<div class="owner" id="owner-bar"><span>OWNER</span><button type="button" class="chip" id="change-av">Img</button></div>
-
 <script>
-  const AV_KEY = 'bomi_av_v1';
-  const PROFILE_KEY = 'bomi_profile_v1';
-  const avImg = document.getElementById('avatar-img');
-  const profilePic = document.getElementById('profile-pic');
-  const savedAv = localStorage.getItem(AV_KEY);
-  if (savedAv) { avImg.src = savedAv; profilePic.src = savedAv; }
+  const ADMIN_PASS = 'bomi2026'; // Cambia esto por tu contraseña
+  const REVIEWS_KEY = 'bomi_reviews_v1';
+  const GALLERY_KEY = 'bomi_gallery_v1';
 
-  const savedProfile = JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null');
-  const nameEl = document.getElementById('profile-name');
-  const bioEl = document.getElementById('profile-bio');
-  if (savedProfile) {
-    if (savedProfile.name) nameEl.textContent = savedProfile.name;
-    if (savedProfile.bio) bioEl.textContent = savedProfile.bio;
+  let isAdmin = sessionStorage.getItem('bomi_admin_ok') === '1';
+  let currentRevId = null;
+
+  const DEFAULT_REVIEWS = [
+    {
+      id: 'hollow', date: '12.20.26', num: '#1', album: 'Hollow', artist: 'Stray Kids', score: '9.4',
+      cover: 'assets/song-hollow.jpg',
+      tracks: ['Hollow', ' Parade', '宿命'],
+      comment: 'Atmospheric and sharp production with strong vocal contrast.',
+      swatches: ['#d6e9ed', '#f9e7c7', '#ccd6d6', '#8e766e', '#684f48']
+    },
+    {
+      id: 'cosmic', date: '12.18.26', num: '#2', album: 'Cosmic', artist: 'Red Velvet', score: '9.1',
+      cover: 'assets/alb-cosmic.jpg',
+      tracks: ['Cosmic', 'Sunflower', 'Last Drop'],
+      comment: 'Dreamy harmonies and bright bridge payoff.',
+      swatches: ['#f9e7c7', '#d6e9ed', '#e5d8c8', '#ccd6d6', '#684f48']
+    },
+    {
+      id: 'stunner', date: '12.15.26', num: '#3', album: 'STUNNER', artist: 'Ten', score: '8.9',
+      cover: 'assets/song-stunner.jpg',
+      tracks: ['STUNNER', 'BAMBOLA', 'Sweet As Sin'],
+      comment: 'Playful groove with crisp hooks from start to finish.',
+      swatches: ['#ccd6d6', '#d6e9ed', '#f9e7c7', '#8e766e', '#684f48']
+    }
+  ];
+
+  let reviews = JSON.parse(localStorage.getItem(REVIEWS_KEY) || 'null') || DEFAULT_REVIEWS;
+  let gallery = JSON.parse(localStorage.getItem(GALLERY_KEY) || 'null') || [];
+
+  function syncAdminUI() {
+    document.getElementById('admin-banner').classList.toggle('show', isAdmin);
+    document.getElementById('add-review-btn').style.display = isAdmin ? 'inline-block' : 'none';
+    document.getElementById('edit-review-btn').style.display = isAdmin ? 'inline-block' : 'none';
   }
+  syncAdminUI();
 
-  const owner = new URLSearchParams(location.search).get('owner') === '1';
-  const avBtn = document.getElementById('avatar-btn');
-  const editBtn = document.getElementById('profile-edit-toggle');
-  if (owner) {
-    document.getElementById('owner-bar').classList.add('show');
-    avBtn.classList.add('editing');
-    editBtn.style.display = 'inline-block';
-  }
-
-  document.getElementById('change-av').onclick = () => document.getElementById('avatar-input').click();
-  document.getElementById('avatar-input').onchange = (e) => {
-    const f = e.target.files[0]; if (!f) return;
-    const r = new FileReader();
-    r.onload = () => {
-      avImg.src = r.result;
-      profilePic.src = r.result;
-      try { localStorage.setItem(AV_KEY, r.result); } catch (_) {}
-    };
-    r.readAsDataURL(f);
+  // Password escondida
+  const passModal = document.getElementById('pass-modal');
+  document.getElementById('secret-admin').onclick = () => {
+    document.getElementById('pass-msg').textContent = '';
+    document.getElementById('pass-input').value = '';
+    passModal.classList.add('open');
+  };
+  document.getElementById('close-pass').onclick = () => passModal.classList.remove('open');
+  document.getElementById('pass-form').onsubmit = (e) => {
+    e.preventDefault();
+    if (document.getElementById('pass-input').value === ADMIN_PASS) {
+      isAdmin = true;
+      sessionStorage.setItem('bomi_admin_ok', '1');
+      syncAdminUI();
+      passModal.classList.remove('open');
+    } else {
+      document.getElementById('pass-msg').textContent = 'Incorrect';
+    }
+  };
+  document.getElementById('lock-admin').onclick = () => {
+    isAdmin = false;
+    sessionStorage.removeItem('bomi_admin_ok');
+    document.getElementById('review-edit-form').style.display = 'none';
+    syncAdminUI();
   };
 
+  // Recent reviews
+  const revListEl = document.getElementById('recent-reviews-list');
+  function renderReviewsList() {
+    revListEl.innerHTML = reviews.map((r) => `
+      <button type="button" class="log-row" data-rev="${r.id}">
+        <div class="log-meta"><span>${r.date}</span><span class="log-score">${r.score}</span></div>
+        <div class="log-song">${r.album}</div>
+        <div>${r.artist}</div>
+      </button>
+    `).join('');
+    revListEl.querySelectorAll('.log-row').forEach((btn) => {
+      btn.onclick = () => openReview(btn.dataset.rev);
+    });
+  }
+  renderReviewsList();
+
+  const revModal = document.getElementById('review-modal');
+  const revDetail = document.getElementById('review-detail-view');
+  const revForm = document.getElementById('review-edit-form');
+
+  function openReview(id) {
+    const r = reviews.find((x) => x.id === id) || reviews[0];
+    if (!r) return;
+    currentRevId = r.id;
+    revForm.style.display = 'none';
+    syncAdminUI();
+    revDetail.innerHTML = `
+      <div class="rev-sheet">
+        <div class="rev-top-grid">
+          <div class="rev-spine"><span>${r.artist} · ${r.album}</span><span>★ ${r.score}</span></div>
+          <div class="rev-panel">
+            <div class="rev-meta-mini"><span>R. Date: ${r.date}</span><span>N°: ${r.num}</span></div>
+            <img class="rev-cover" src="${r.cover || ''}" alt="${r.album}">
+            <div class="rev-title">${r.album}</div>
+            <div class="rev-artist">${r.artist}</div>
+          </div>
+          <div class="rev-panel" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+            <div>
+              <strong style="font-size:12px;">Tracklist</strong>
+              <ul class="rev-tracklist">${r.tracks.map((t) => `<li>${t.trim()}</li>`).join('')}</ul>
+            </div>
+            <div class="rev-swatches">
+              ${(r.swatches || ['#d6e9ed','#f9e7c7','#ccd6d6','#8e766e','#684f48']).map((c) => `<span class="rev-swatch" style="background:${c};"></span>`).join('')}
+            </div>
+          </div>
+        </div>
+        <div class="rev-bottom">
+          <div class="rev-bottom-head"><span>Comment</span><span class="rev-score-badge">${r.score}</span></div>
+          <p style="margin:0;font-size:11px;line-height:1.5;">${r.comment}</p>
+        </div>
+      </div>
+    `;
+    revModal.classList.add('open');
+  }
+  document.getElementById('close-review').onclick = () => revModal.classList.remove('open');
+
+  document.getElementById('edit-review-btn').onclick = () => {
+    if (!isAdmin) return;
+    const r = reviews.find((x) => x.id === currentRevId);
+    if (!r) return;
+    document.getElementById('rev-f-date').value = r.date;
+    document.getElementById('rev-f-num').value = r.num;
+    document.getElementById('rev-f-album').value = r.album;
+    document.getElementById('rev-f-artist').value = r.artist;
+    document.getElementById('rev-f-score').value = r.score;
+    document.getElementById('rev-f-cover').value = r.cover || '';
+    document.getElementById('rev-f-tracks').value = r.tracks.join('\n');
+    document.getElementById('rev-f-comment').value = r.comment;
+    revForm.style.display = 'flex';
+  };
+
+  document.getElementById('add-review-btn').onclick = () => {
+    if (!isAdmin) return;
+    currentRevId = null;
+    revDetail.innerHTML = '';
+    revForm.reset();
+    revForm.style.display = 'flex';
+    revModal.classList.add('open');
+  };
+
+  revForm.onsubmit = (e) => {
+    e.preventDefault();
+    if (!isAdmin) return;
+    const payload = {
+      id: currentRevId || ('rev_' + Date.now()),
+      date: document.getElementById('rev-f-date').value.trim(),
+      num: document.getElementById('rev-f-num').value.trim(),
+      album: document.getElementById('rev-f-album').value.trim(),
+      artist: document.getElementById('rev-f-artist').value.trim(),
+      score: document.getElementById('rev-f-score').value.trim(),
+      cover: document.getElementById('rev-f-cover').value.trim(),
+      tracks: document.getElementById('rev-f-tracks').value.split('\n').map((s) => s.trim()).filter(Boolean),
+      comment: document.getElementById('rev-f-comment').value.trim(),
+      swatches: ['#d6e9ed', '#f9e7c7', '#ccd6d6', '#8e766e', '#684f48']
+    };
+    const idx = reviews.findIndex((x) => x.id === payload.id);
+    if (idx >= 0) reviews[idx] = payload; else reviews.unshift(payload);
+    localStorage.setItem(REVIEWS_KEY, JSON.stringify(reviews));
+    renderReviewsList();
+    openReview(payload.id);
+  };
+
+  // Gallery por links
+  const galleryModal = document.getElementById('gallery-modal');
+  const galleryGrid = document.getElementById('gallery-grid');
+  function renderGallery() {
+    if (!gallery.length) {
+      galleryGrid.innerHTML = '<div style="grid-column:1/-1;font-size:11px;color:var(--cocoa-mid);text-align:center;padding:12px;">No links added yet</div>';
+      return;
+    }
+    galleryGrid.innerHTML = gallery.map((g, i) => `
+      <div class="gallery-item">
+        <img src="${g.url}" alt="${g.caption || 'Gallery photo'}">
+        <div class="gallery-cap">
+          <span>${g.caption || 'Link'}</span>
+          <button type="button" class="chip" onclick="removeGallery(${i})">x</button>
+        </div>
+      </div>
+    `).join('');
+  }
+  window.removeGallery = (i) => {
+    gallery.splice(i, 1);
+    localStorage.setItem(GALLERY_KEY, JSON.stringify(gallery));
+    renderGallery();
+  };
+  document.getElementById('open-gallery').onclick = () => { renderGallery(); galleryModal.classList.add('open'); };
+  document.getElementById('close-gallery').onclick = () => galleryModal.classList.remove('open');
+  document.getElementById('gallery-form').onsubmit = (e) => {
+    e.preventDefault();
+    const url = document.getElementById('gal-url').value.trim();
+    const caption = document.getElementById('gal-caption').value.trim();
+    if (!url) return;
+    gallery.unshift({ url, caption });
+    localStorage.setItem(GALLERY_KEY, JSON.stringify(gallery));
+    e.target.reset();
+    renderGallery();
+  };
+
+  // Profile modal
   const profileModal = document.getElementById('profile-modal');
-  avBtn.onclick = () => profileModal.classList.add('open');
+  document.getElementById('avatar-btn').onclick = () => profileModal.classList.add('open');
   document.getElementById('close-profile').onclick = () => profileModal.classList.remove('open');
 
-  const editForm = document.getElementById('profile-edit-form');
-  editBtn.onclick = () => {
-    document.getElementById('edit-name').value = nameEl.textContent;
-    document.getElementById('edit-bio').value = bioEl.textContent;
-    editForm.style.display = editForm.style.display === 'none' ? 'flex' : 'none';
-  };
-  editForm.onsubmit = (e) => {
-    e.preventDefault();
-    const data = {
-      name: document.getElementById('edit-name').value.trim() || 'Bomi',
-      bio: document.getElementById('edit-bio').value.trim()
-    };
-    nameEl.textContent = data.name;
-    if (data.bio) bioEl.textContent = data.bio;
-    try { localStorage.setItem(PROFILE_KEY, JSON.stringify(data)); } catch (_) {}
-    editForm.style.display = 'none';
-  };
-
+  // My Favs
   const FAVS_DATA = {
-    stan: [
-      { name: 'Stray Kids', img: 'assets/fav-skz.jpg' },
-      { name: 'Red Velvet', img: 'assets/fav-rv.jpg' }
-    ],
-    bias: [
-      { name: 'Lee Know', note: 'Stray Kids · tap to flip', img: 'assets/pc-leeknow.jpg' },
-      { name: 'Bang Chan', note: 'Stray Kids · tap to flip', img: 'assets/pc-chan.jpg' }
-    ],
-    albums: [
-      { name: '合 (HOP)', img: 'assets/alb-hop.jpg' },
-      { name: 'Cosmic', img: 'assets/alb-cosmic.jpg' }
-    ],
-    songs: [
-      { name: 'Hollow', img: 'assets/song-hollow.jpg' },
-      { name: 'STUNNER', img: 'assets/song-stunner.jpg' }
-    ],
-    mvs: [
-      { name: 'Do It MV', img: 'assets/mv-doit.jpg' },
-      { name: 'Ruby MV', img: 'assets/mv-ruby.jpg' }
-    ]
+    stan: [{ name: 'Stray Kids', img: 'assets/fav-skz.jpg' }, { name: 'Red Velvet', img: 'assets/fav-rv.jpg' }],
+    bias: [{ name: 'Lee Know', note: 'Stray Kids · tap to flip', img: 'assets/pc-leeknow.jpg' }, { name: 'Bang Chan', note: 'Stray Kids · tap to flip', img: 'assets/pc-chan.jpg' }],
+    albums: [{ name: '合 (HOP)', img: 'assets/alb-hop.jpg' }, { name: 'Cosmic', img: 'assets/alb-cosmic.jpg' }],
+    songs: [{ name: 'Hollow', img: 'assets/song-hollow.jpg' }, { name: 'STUNNER', img: 'assets/song-stunner.jpg' }],
+    mvs: [{ name: 'Do It MV', img: 'assets/mv-doit.jpg' }, { name: 'Ruby MV', img: 'assets/mv-ruby.jpg' }]
   };
-
   const favDrawer = document.getElementById('fav-drawer');
   const favToggle = document.getElementById('fav-toggle');
-  const favArrow = document.getElementById('fav-arrow');
   const favContent = document.getElementById('fav-content');
   let activeFavTab = 'stan';
-
   function toggleFavDrawer(forceOpen) {
     const open = typeof forceOpen === 'boolean' ? forceOpen : !favDrawer.classList.contains('open');
     favDrawer.classList.toggle('open', open);
     favToggle.setAttribute('aria-expanded', String(open));
-    favArrow.textContent = open ? '-' : '+';
+    document.getElementById('fav-arrow').textContent = open ? '-' : '+';
     if (open) renderFavTab(activeFavTab);
   }
-
   function renderFavTab(key) {
     activeFavTab = key;
     const items = FAVS_DATA[key] || [];
     if (key === 'bias') {
       favContent.innerHTML = `<div class="fav-grid">${items.map((it) => `
-        <div class="fav-card">
-          <div class="flip-card" onclick="this.classList.toggle('flipped')">
-            <div class="flip-inner">
-              <div class="flip-face"><img src="${it.img}" alt="${it.name}"></div>
-              <div class="flip-face flip-back"><strong>${it.name}</strong><span>${it.note || ''}</span></div>
-            </div>
-          </div>
-          <div style="margin-top:4px;">${it.name}</div>
-        </div>
+        <div class="fav-card"><div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-inner">
+          <div class="flip-face"><img src="${it.img}" alt="${it.name}"></div>
+          <div class="flip-face flip-back"><strong>${it.name}</strong><span>${it.note || ''}</span></div>
+        </div></div><div style="margin-top:4px;">${it.name}</div></div>
       `).join('')}</div>`;
       return;
     }
     favContent.innerHTML = `<div class="fav-grid">${items.map((it) => `
-      <div class="fav-card">
-        <img class="fav-photo" src="${it.img}" alt="${it.name}">
-        <div>${it.name}</div>
-      </div>
+      <div class="fav-card"><img class="fav-photo" src="${it.img}" alt="${it.name}"><div>${it.name}</div></div>
     `).join('')}</div>`;
   }
-
   favToggle.onclick = () => toggleFavDrawer();
-  document.getElementById('nav-favs').onclick = () => {
-    toggleFavDrawer(true);
-    document.getElementById('favs').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  };
+  document.getElementById('nav-favs').onclick = () => { toggleFavDrawer(true); document.getElementById('favs').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
   document.querySelectorAll('.fav-subtab').forEach((btn) => {
     btn.onclick = () => {
       document.querySelectorAll('.fav-subtab').forEach((b) => b.classList.remove('active'));
@@ -595,22 +793,11 @@
     };
   });
 
+  // MV Highlights
   const PLAYLISTS = {
-    top10: { label: 'TOP 10', tracks: [
-      { title: 'Hollow', artist: 'Stray Kids' },
-      { title: 'Cosmic', artist: 'Red Velvet' },
-      { title: 'STUNNER', artist: 'Ten' }
-    ]},
-    reviewed: { label: 'REVIEWED', tracks: [
-      { title: 'Ruby', artist: 'Jennie' },
-      { title: 'Tilt', artist: 'Irene & Seulgi' },
-      { title: 'poppop', artist: 'NCT Wish' }
-    ]},
-    recs: { label: 'RECS', tracks: [
-      { title: 'Monstruo', artist: 'Cami' },
-      { title: 'Estrechez de corazón', artist: 'Los Prisioneros' },
-      { title: 'Air', artist: 'Yeji' }
-    ]}
+    top10: { label: 'TOP 10', tracks: [{ title: 'Hollow', artist: 'Stray Kids' }, { title: 'Cosmic', artist: 'Red Velvet' }, { title: 'STUNNER', artist: 'Ten' }] },
+    reviewed: { label: 'REVIEWED', tracks: [{ title: 'Ruby', artist: 'Jennie' }, { title: 'Tilt', artist: 'Irene & Seulgi' }, { title: 'poppop', artist: 'NCT Wish' }] },
+    recs: { label: 'RECS', tracks: [{ title: 'Monstruo', artist: 'Cami' }, { title: 'Estrechez de corazón', artist: 'Los Prisioneros' }, { title: 'Air', artist: 'Yeji' }] }
   };
   const queueList = document.getElementById('queue-list');
   function renderPlaylist(key) {
@@ -640,6 +827,7 @@
   });
   renderPlaylist('top10');
 
+  // Request modal
   const reqModal = document.getElementById('req-modal');
   document.getElementById('open-req').onclick = () => reqModal.classList.add('open');
   document.getElementById('close-req').onclick = () => reqModal.classList.remove('open');
@@ -654,20 +842,6 @@
     const res = await fetch(e.target.action, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
     s.textContent = res.ok ? 'Sent!' : 'Error';
   };
-
-  const pcModal = document.getElementById('pc-modal');
-  document.getElementById('open-pc').onclick = () => pcModal.classList.add('open');
-  document.getElementById('close-pc').onclick = () => pcModal.classList.remove('open');
-  document.getElementById('pc-file').onchange = (e) => {
-    const f = e.target.files[0]; if (!f) return;
-    document.getElementById('pc-stage').style.background = `center/cover no-repeat url(${URL.createObjectURL(f)})`;
-  };
-  function addSt(sym) {
-    const el = document.createElement('span');
-    el.textContent = sym;
-    el.style.cssText = 'position:absolute;top:85px;left:130px;font-size:24px;font-weight:700;cursor:pointer;';
-    document.getElementById('pc-stage').appendChild(el);
-  }
 </script>
 <script async src="https://www.tiktok.com/embed.js"></script>
 </body>
