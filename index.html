@@ -1,11 +1,391 @@
-<!-- Tarjeta de perfil al tocar el avatar -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bomi's Log</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cocoa: #684f48;
+    --cocoa-mid: #8e766e;
+    --mint: #d6e9ed;
+    --slate: #ccd6d6;
+    --cream: #f9e7c7;
+    --paper: #ffffff;
+    --rule: #d8e2e3;
+    --rule-warm: #e5d8c8;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 18px 14px 32px;
+    font-family: "Roboto Mono", monospace;
+    color: var(--cocoa);
+    background: var(--paper);
+  }
+  button, input, textarea { font-family: inherit; color: inherit; }
+
+  .wrap { max-width: 920px; margin: 0 auto; }
+
+  .header {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+    padding-bottom: 14px;
+    border-bottom: 1.5px solid var(--mint);
+  }
+  .avatar {
+    appearance: none;
+    width: 76px;
+    height: 76px;
+    padding: 0;
+    border: 1.5px solid var(--cocoa);
+    border-radius: 16px;
+    background: var(--mint);
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .avatar.editing::after {
+    content: "EDIT";
+    position: absolute; bottom: 4px; right: 4px;
+    background: var(--cocoa); color: var(--cream); font-size: 9px; padding: 1px 4px; border-radius: 4px;
+  }
+
+  .deco-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--cream);
+    border-radius: 18px;
+  }
+  .deco-kicker { font-size: 10px; color: var(--cocoa-mid); text-transform: uppercase; letter-spacing: 0.08em; }
+  .deco-title { margin: 2px 0; font-size: 15px; font-weight: 700; }
+  .deco-sub { margin: 0; font-size: 11px; color: var(--cocoa-mid); }
+
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 0 16px;
+    border-bottom: 1px solid var(--rule-warm);
+  }
+
+  .chip,
+  .chip:link,
+  .chip:visited {
+    appearance: none;
+    text-decoration: none;
+    font-size: 11px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1.5px solid var(--cream);
+    background: var(--paper);
+    color: var(--cocoa);
+    cursor: pointer;
+    display: inline-block;
+  }
+  .chip:hover { background: var(--mint); border-color: var(--mint); }
+  .chip.mint { background: var(--mint); border-color: var(--mint); }
+  .chip.solid { background: var(--cocoa); color: var(--paper); border-color: var(--cocoa); }
+
+  .columns {
+    display: grid;
+    grid-template-columns: 205px minmax(0, 1fr) 205px;
+    gap: 22px;
+    padding-top: 18px;
+  }
+  .col { display: flex; flex-direction: column; gap: 22px; }
+  .columns > .col:nth-child(2) {
+    padding: 0 18px;
+    border-left: 1px solid var(--rule);
+    border-right: 1px solid var(--rule);
+  }
+
+  .section-label {
+    margin: 0 0 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cocoa-mid);
+  }
+
+  .log-row { padding: 7px 0; border-bottom: 1px dashed var(--rule-warm); font-size: 12px; }
+  .log-row:last-child { border-bottom: 0; }
+  .log-meta { display: flex; justify-content: space-between; font-size: 10px; color: var(--cocoa-mid); }
+  .log-score { background: var(--mint); padding: 0 6px; border-radius: 999px; color: var(--cocoa); }
+  .log-song { font-weight: 700; margin-top: 2px; }
+
+  .player-area {
+    display: grid;
+    grid-template-columns: 74px minmax(0, 1fr) 142px;
+    gap: 12px;
+    align-items: start;
+  }
+  .tabs { display: flex; flex-direction: column; gap: 8px; }
+  .tab {
+    appearance: none; background: transparent; border: 0; padding: 0; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px;
+  }
+  .folder { width: 48px; height: 32px; background: var(--cream); border-radius: 0 8px 8px 8px; position: relative; }
+  .folder::before {
+    content: ""; position: absolute; top: -6px; left: 0; width: 20px; height: 6px;
+    background: var(--cream); border-radius: 6px 6px 0 0;
+  }
+  .tab.active .folder, .tab.active .folder::before { background: var(--mint); }
+  .tab.active span:last-child { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .tab-word { line-height: 1.1; text-align: center; overflow-wrap: anywhere; }
+
+  .monitor { border: 1px solid var(--cocoa-mid); border-radius: 14px; overflow: hidden; background: var(--paper); }
+  .monitor-top { padding: 6px 10px; font-size: 10px; background: var(--mint); display: flex; justify-content: space-between; }
+  .monitor-screen {
+    aspect-ratio: 16 / 10; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 12px; text-align: center; font-size: 12px; color: var(--cocoa-mid);
+  }
+  .monitor-bot { padding: 5px 10px; font-size: 10px; color: var(--cocoa-mid); border-top: 1px solid var(--rule); }
+
+  .queue { display: flex; flex-direction: column; gap: 6px; }
+  .queue-btn {
+    display: flex; gap: 7px; align-items: center; padding: 6px;
+    border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); cursor: pointer; text-align: left; font-size: 11px;
+  }
+  .queue-btn.playing { background: var(--cream); border-color: var(--cocoa-mid); font-weight: 700; }
+  .dot-thumb { width: 28px; height: 28px; border-radius: 8px; background: var(--slate); flex: 0 0 auto; }
+
+  .search-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .search-bar input {
+    flex: 1; min-width: 150px; padding: 6px 12px;
+    border: 1px solid var(--cocoa-mid); border-radius: 999px; background: var(--paper); font-size: 11px;
+  }
+  .strip-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .tile { text-align: center; font-size: 11px; }
+  .tile-box { aspect-ratio: 1 / 1; border-radius: 14px; background: var(--mint); margin-bottom: 5px; }
+  .strip-4 .tile:nth-child(even) .tile-box { background: var(--cream); }
+
+  .fav-toggle {
+    appearance: none; width: 100%; background: transparent; border: 0; padding: 0 0 8px; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cocoa-mid);
+  }
+  .fav-toggle:hover { color: var(--cocoa); }
+
+  .fav-line {
+    display: flex; justify-content: space-between; gap: 8px;
+    padding: 7px 0; border-bottom: 1px solid var(--rule); font-size: 11px;
+  }
+  .fav-line:last-child { border-bottom: 0; }
+
+  .fav-drawer { display: none; margin-top: 8px; padding-top: 10px; border-top: 1.5px solid var(--mint); }
+  .fav-drawer.open { display: block; }
+
+  .fav-subtabs { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+  .fav-subtab {
+    appearance: none; border: 1.5px solid var(--cream); background: var(--paper);
+    border-radius: 999px; padding: 4px 9px; font-size: 10px; cursor: pointer;
+  }
+  .fav-subtab.active { background: var(--cream); border-color: var(--cream); font-weight: 700; }
+
+  .fav-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .fav-card { text-align: center; font-size: 10px; }
+  .fav-photo {
+    width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px;
+    background: var(--mint); display: block; margin-bottom: 4px; border: 1px solid var(--rule);
+  }
+
+  .flip-card { perspective: 700px; cursor: pointer; height: 122px; }
+  .flip-inner { position: relative; width: 100%; height: 100%; transition: transform 0.45s ease; transform-style: preserve-3d; }
+  .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+  .flip-face {
+    position: absolute; inset: 0; backface-visibility: hidden;
+    border-radius: 10px; border: 1px solid var(--cocoa-mid); overflow: hidden; background: var(--paper);
+  }
+  .flip-face img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .flip-back {
+    transform: rotateY(180deg); background: var(--cream);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 6px; text-align: center; font-size: 10px; gap: 3px;
+  }
+
+  .foot { margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--rule-warm); text-align: center; font-size: 10px; color: var(--cocoa-mid); }
+
+  .modal { display: none; position: fixed; inset: 0; background: rgba(104, 79, 72, 0.25); align-items: center; justify-content: center; padding: 14px; z-index: 200; }
+  .modal.open { display: flex; }
+  .sheet { width: 100%; max-width: 390px; background: var(--paper); border: 1.5px solid var(--cocoa); border-radius: 18px; padding: 16px; }
+  .sheet-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; margin-bottom: 12px; }
+  .sheet form { display: flex; flex-direction: column; gap: 8px; }
+  .sheet input[type="text"], .sheet input[type="file"], .sheet textarea {
+    padding: 8px 11px; border: 1px solid var(--cocoa-mid); border-radius: 12px; background: var(--paper); font-size: 12px;
+  }
+
+  .profile-head {
+    display: flex; gap: 12px; align-items: center;
+    padding-bottom: 12px; border-bottom: 1px solid var(--rule);
+  }
+  .profile-pic {
+    width: 72px; height: 72px; border-radius: 16px; border: 1.5px solid var(--cocoa);
+    object-fit: cover; background: var(--mint); flex: 0 0 auto;
+  }
+  .profile-handle { font-size: 11px; color: var(--cocoa-mid); }
+  .profile-name { margin: 2px 0; font-size: 15px; font-weight: 700; }
+  .profile-bio { margin: 10px 0; font-size: 11px; line-height: 1.5; color: var(--cocoa); }
+  .profile-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .profile-meta {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+    padding: 10px; background: var(--cream); border-radius: 12px; font-size: 10px; margin-bottom: 12px;
+  }
+  .profile-meta strong { display: block; font-size: 12px; margin-top: 2px; }
+  .profile-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
+
+  .tt-embed-wrap {
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--paper);
+    padding: 4px;
+  }
+
+  .owner { display: none; position: fixed; bottom: 12px; right: 12px; background: var(--paper); border: 1px solid var(--cocoa); border-radius: 999px; padding: 5px 10px; font-size: 10px; gap: 6px; z-index: 99; }
+  .owner.show { display: flex; align-items: center; }
+  #avatar-input { display: none; }
+
+  @media (max-width: 840px) {
+    .columns { grid-template-columns: 1fr; }
+    .columns > .col:nth-child(2) { padding: 18px 0; border-left: 0; border-right: 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+    .fav-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (max-width: 620px) {
+    .player-area { grid-template-columns: 1fr; }
+    .tabs { flex-direction: row; justify-content: space-around; }
+    .strip-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="header">
+    <button type="button" class="avatar" id="avatar-btn" title="Open profile card">
+      <img id="avatar-img" src="assets/hachiware-default.png" alt="Avatar">
+    </button>
+    <div class="deco-strip">
+      <div>
+        <div class="deco-kicker">mini-game</div>
+        <h2 class="deco-title">PC Deco</h2>
+        <p class="deco-sub">Decorate photocards</p>
+      </div>
+      <button type="button" class="chip solid" id="open-pc">PLAY!</button>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <button type="button" class="chip" id="nav-favs">My favs</button>
+    <a class="chip" href="#player">MV Player</a>
+    <a class="chip" href="#reviews">Reviews</a>
+    <a class="chip" href="#stats">Archive.txt</a>
+    <button type="button" class="chip" id="open-req">Request</button>
+  </nav>
+
+  <main class="columns">
+    <div class="col">
+      <section>
+        <h3 class="section-label">Recent Reviews</h3>
+        <div class="log-row"><div class="log-meta"><span>12.20.26</span><span class="log-score">9.4</span></div><div class="log-song">Hollow</div><div>Stray Kids</div></div>
+        <div class="log-row"><div class="log-meta"><span>12.18.26</span><span class="log-score">9.1</span></div><div class="log-song">Cosmic</div><div>Red Velvet</div></div>
+        <div class="log-row"><div class="log-meta"><span>12.15.26</span><span class="log-score">8.9</span></div><div class="log-song">STUNNER</div><div>Ten</div></div>
+      </section>
+
+      <section id="stats">
+        <h3 class="section-label">Stats</h3>
+        <div style="font-size:12px;">Tracks rated: <strong>500+</strong></div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section id="player">
+        <h3 class="section-label">MV Highlights</h3>
+        <div class="player-area">
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab active" data-playlist="top10"><span class="folder"></span><span class="tab-word">Top 10</span></button>
+            <button type="button" class="tab" data-playlist="reviewed"><span class="folder"></span><span class="tab-word">Reviewe<br>d</span></button>
+            <button type="button" class="tab" data-playlist="recs"><span class="folder"></span><span class="tab-word">Recs</span></button>
+          </div>
+
+          <div class="monitor">
+            <div class="monitor-top"><span>Media Player</span><span id="pl-label">TOP 10</span></div>
+            <div class="monitor-screen"><strong id="pl-title">Select a clip from Next</strong><span id="pl-artist"></span></div>
+            <div class="monitor-bot" id="pl-status">Ready</div>
+          </div>
+
+          <div class="queue">
+            <div style="font-size:10px;color:var(--cocoa-mid);">Next</div>
+            <div id="queue-list" class="queue"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="reviews">
+        <h3 class="section-label">Reviews</h3>
+        <div class="search-bar">
+          <input type="search" id="rev-search" placeholder="Search song or album...">
+          <button type="button" class="chip">Monthly Top</button>
+          <button type="button" class="chip">All Time</button>
+        </div>
+        <div class="strip-4">
+          <div class="tile"><div class="tile-box"></div>Hollow</div>
+          <div class="tile"><div class="tile-box"></div>Cosmic</div>
+          <div class="tile"><div class="tile-box"></div>Ruby</div>
+          <div class="tile"><div class="tile-box"></div>STUNNER</div>
+        </div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section>
+        <h3 class="section-label">Jukebox</h3>
+        <div style="font-size:12px;"><strong>On rotation</strong><div style="color:var(--cocoa-mid);font-size:11px;">TikTok K-pop picks</div></div>
+      </section>
+
+      <section id="favs">
+        <button type="button" class="fav-toggle" id="fav-toggle" aria-expanded="false">
+          <span>My Favs</span>
+          <span id="fav-arrow">+</span>
+        </button>
+        <div class="fav-line"><span>Ult Group</span><strong>Stray Kids</strong></div>
+        <div class="fav-line"><span>Bias</span><strong>Lee Know</strong></div>
+        <div class="fav-line"><span>Fav Era</span><strong>合 (HOP)</strong></div>
+
+        <div class="fav-drawer" id="fav-drawer">
+          <div class="fav-subtabs" role="tablist">
+            <button type="button" class="fav-subtab active" data-fav="stan">Stan list</button>
+            <button type="button" class="fav-subtab" data-fav="bias">Bias</button>
+            <button type="button" class="fav-subtab" data-fav="albums">Albums</button>
+            <button type="button" class="fav-subtab" data-fav="songs">Songs</button>
+            <button type="button" class="fav-subtab" data-fav="mvs">MV's</button>
+          </div>
+          <div id="fav-content"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">bomi_log.net</footer>
+</div>
+
 <div class="modal" id="profile-modal">
   <div class="sheet" style="max-width:420px;max-height:88vh;overflow-y:auto;">
     <div class="sheet-top">
       <span>Profile Card</span>
       <button type="button" class="chip" id="close-profile">x</button>
     </div>
-
     <div class="profile-head">
       <img id="profile-pic" class="profile-pic" src="assets/hachiware-default.png" alt="Avatar">
       <div>
@@ -14,21 +394,17 @@
         <div class="profile-handle">Music log &amp; zine</div>
       </div>
     </div>
-
     <p class="profile-bio" id="profile-bio">K-pop &amp; pop album reviews, monthly logs, and themed playlists on a 1–10 decimal scale.</p>
-
     <div class="profile-tags">
       <span class="chip mint">K-pop &amp; Pop</span>
       <span class="chip">1–10 scale</span>
       <span class="chip">500+ tracks</span>
     </div>
-
     <div class="profile-meta">
       <div><span>Ult</span><strong>Stray Kids</strong></div>
       <div><span>Bias</span><strong>Lee Know</strong></div>
     </div>
 
-    <!-- Embed oficial de TikTok (al tocar redirige a tu cuenta) -->
     <div class="tt-embed-wrap">
       <blockquote class="tiktok-embed"
         cite="https://www.tiktok.com/@bomiii2?_r=1&_t=ZS-9CO0vleS4Od"
@@ -45,7 +421,6 @@
       <a class="chip solid" href="https://www.tiktok.com/@bomiii2?_r=1&_t=ZS-9CO0vleS4Od" target="_blank" rel="noopener">Open @bomiii2 on TikTok</a>
       <button type="button" class="chip" id="profile-edit-toggle" style="display:none;">Edit bio</button>
     </div>
-
     <form id="profile-edit-form" style="display:none;margin-top:10px;">
       <input type="text" id="edit-name" placeholder="Display name">
       <textarea id="edit-bio" rows="2" placeholder="Short bio"></textarea>
@@ -53,3 +428,247 @@
     </form>
   </div>
 </div>
+
+<div class="modal" id="req-modal">
+  <div class="sheet">
+    <div class="sheet-top"><span>Request</span><button type="button" class="chip" id="close-req">x</button></div>
+    <form id="req-form" action="https://formspree.io/f/xjyrabqz" method="POST">
+      <input type="text" name="song_album" placeholder="Song / Album" required>
+      <input type="text" name="artist" placeholder="Artist" required>
+      <input type="text" id="req-user" name="tiktok_user" placeholder="@TikTok user" required>
+      <label style="font-size:11px;"><input type="checkbox" id="req-anon"> Anonymous</label>
+      <button type="submit" class="chip solid">Send</button>
+      <div id="req-status" style="font-size:11px;text-align:center;"></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="pc-modal">
+  <div class="sheet">
+    <div class="sheet-top"><span>PC Deco</span><button type="button" class="chip" id="close-pc">x</button></div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <input type="file" id="pc-file" accept="image/*">
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="chip" onclick="addSt('*')">*</button>
+        <button type="button" class="chip" onclick="addSt('o')">o</button>
+        <button type="button" class="chip" onclick="addSt('+')">+</button>
+      </div>
+      <div id="pc-stage" style="position:relative;height:210px;border:1px solid var(--cocoa-mid);border-radius:14px;background:var(--paper);overflow:hidden;"></div>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="avatar-input" accept="image/*">
+<div class="owner" id="owner-bar"><span>OWNER</span><button type="button" class="chip" id="change-av">Img</button></div>
+
+<script>
+  const AV_KEY = 'bomi_av_v1';
+  const PROFILE_KEY = 'bomi_profile_v1';
+  const avImg = document.getElementById('avatar-img');
+  const profilePic = document.getElementById('profile-pic');
+  const savedAv = localStorage.getItem(AV_KEY);
+  if (savedAv) { avImg.src = savedAv; profilePic.src = savedAv; }
+
+  const savedProfile = JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null');
+  const nameEl = document.getElementById('profile-name');
+  const bioEl = document.getElementById('profile-bio');
+  if (savedProfile) {
+    if (savedProfile.name) nameEl.textContent = savedProfile.name;
+    if (savedProfile.bio) bioEl.textContent = savedProfile.bio;
+  }
+
+  const owner = new URLSearchParams(location.search).get('owner') === '1';
+  const avBtn = document.getElementById('avatar-btn');
+  const editBtn = document.getElementById('profile-edit-toggle');
+  if (owner) {
+    document.getElementById('owner-bar').classList.add('show');
+    avBtn.classList.add('editing');
+    editBtn.style.display = 'inline-block';
+  }
+
+  document.getElementById('change-av').onclick = () => document.getElementById('avatar-input').click();
+  document.getElementById('avatar-input').onchange = (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      avImg.src = r.result;
+      profilePic.src = r.result;
+      try { localStorage.setItem(AV_KEY, r.result); } catch (_) {}
+    };
+    r.readAsDataURL(f);
+  };
+
+  const profileModal = document.getElementById('profile-modal');
+  avBtn.onclick = () => profileModal.classList.add('open');
+  document.getElementById('close-profile').onclick = () => profileModal.classList.remove('open');
+
+  const editForm = document.getElementById('profile-edit-form');
+  editBtn.onclick = () => {
+    document.getElementById('edit-name').value = nameEl.textContent;
+    document.getElementById('edit-bio').value = bioEl.textContent;
+    editForm.style.display = editForm.style.display === 'none' ? 'flex' : 'none';
+  };
+  editForm.onsubmit = (e) => {
+    e.preventDefault();
+    const data = {
+      name: document.getElementById('edit-name').value.trim() || 'Bomi',
+      bio: document.getElementById('edit-bio').value.trim()
+    };
+    nameEl.textContent = data.name;
+    if (data.bio) bioEl.textContent = data.bio;
+    try { localStorage.setItem(PROFILE_KEY, JSON.stringify(data)); } catch (_) {}
+    editForm.style.display = 'none';
+  };
+
+  const FAVS_DATA = {
+    stan: [
+      { name: 'Stray Kids', img: 'assets/fav-skz.jpg' },
+      { name: 'Red Velvet', img: 'assets/fav-rv.jpg' }
+    ],
+    bias: [
+      { name: 'Lee Know', note: 'Stray Kids · tap to flip', img: 'assets/pc-leeknow.jpg' },
+      { name: 'Bang Chan', note: 'Stray Kids · tap to flip', img: 'assets/pc-chan.jpg' }
+    ],
+    albums: [
+      { name: '合 (HOP)', img: 'assets/alb-hop.jpg' },
+      { name: 'Cosmic', img: 'assets/alb-cosmic.jpg' }
+    ],
+    songs: [
+      { name: 'Hollow', img: 'assets/song-hollow.jpg' },
+      { name: 'STUNNER', img: 'assets/song-stunner.jpg' }
+    ],
+    mvs: [
+      { name: 'Do It MV', img: 'assets/mv-doit.jpg' },
+      { name: 'Ruby MV', img: 'assets/mv-ruby.jpg' }
+    ]
+  };
+
+  const favDrawer = document.getElementById('fav-drawer');
+  const favToggle = document.getElementById('fav-toggle');
+  const favArrow = document.getElementById('fav-arrow');
+  const favContent = document.getElementById('fav-content');
+  let activeFavTab = 'stan';
+
+  function toggleFavDrawer(forceOpen) {
+    const open = typeof forceOpen === 'boolean' ? forceOpen : !favDrawer.classList.contains('open');
+    favDrawer.classList.toggle('open', open);
+    favToggle.setAttribute('aria-expanded', String(open));
+    favArrow.textContent = open ? '-' : '+';
+    if (open) renderFavTab(activeFavTab);
+  }
+
+  function renderFavTab(key) {
+    activeFavTab = key;
+    const items = FAVS_DATA[key] || [];
+    if (key === 'bias') {
+      favContent.innerHTML = `<div class="fav-grid">${items.map((it) => `
+        <div class="fav-card">
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-face"><img src="${it.img}" alt="${it.name}"></div>
+              <div class="flip-face flip-back"><strong>${it.name}</strong><span>${it.note || ''}</span></div>
+            </div>
+          </div>
+          <div style="margin-top:4px;">${it.name}</div>
+        </div>
+      `).join('')}</div>`;
+      return;
+    }
+    favContent.innerHTML = `<div class="fav-grid">${items.map((it) => `
+      <div class="fav-card">
+        <img class="fav-photo" src="${it.img}" alt="${it.name}">
+        <div>${it.name}</div>
+      </div>
+    `).join('')}</div>`;
+  }
+
+  favToggle.onclick = () => toggleFavDrawer();
+  document.getElementById('nav-favs').onclick = () => {
+    toggleFavDrawer(true);
+    document.getElementById('favs').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  };
+  document.querySelectorAll('.fav-subtab').forEach((btn) => {
+    btn.onclick = () => {
+      document.querySelectorAll('.fav-subtab').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderFavTab(btn.dataset.fav);
+    };
+  });
+
+  const PLAYLISTS = {
+    top10: { label: 'TOP 10', tracks: [
+      { title: 'Hollow', artist: 'Stray Kids' },
+      { title: 'Cosmic', artist: 'Red Velvet' },
+      { title: 'STUNNER', artist: 'Ten' }
+    ]},
+    reviewed: { label: 'REVIEWED', tracks: [
+      { title: 'Ruby', artist: 'Jennie' },
+      { title: 'Tilt', artist: 'Irene & Seulgi' },
+      { title: 'poppop', artist: 'NCT Wish' }
+    ]},
+    recs: { label: 'RECS', tracks: [
+      { title: 'Monstruo', artist: 'Cami' },
+      { title: 'Estrechez de corazón', artist: 'Los Prisioneros' },
+      { title: 'Air', artist: 'Yeji' }
+    ]}
+  };
+  const queueList = document.getElementById('queue-list');
+  function renderPlaylist(key) {
+    const data = PLAYLISTS[key];
+    document.getElementById('pl-label').textContent = data.label;
+    queueList.innerHTML = '';
+    data.tracks.forEach((t, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'queue-btn';
+      b.innerHTML = `<span class="dot-thumb"></span><span><strong>${t.title}</strong><br><small>${t.artist}</small></span>`;
+      b.onclick = () => {
+        queueList.querySelectorAll('.queue-btn').forEach((x) => x.classList.remove('playing'));
+        b.classList.add('playing');
+        document.getElementById('pl-title').textContent = t.title;
+        document.getElementById('pl-artist').textContent = t.artist;
+        document.getElementById('pl-status').textContent = `Playing ${i + 1}/${data.tracks.length} · ${data.label}`;
+      };
+      queueList.appendChild(b);
+    });
+  }
+  document.querySelectorAll('.tab').forEach((tab) => {
+    tab.onclick = () => {
+      document.querySelectorAll('.tab').forEach((x) => x.classList.remove('active'));
+      tab.classList.add('active');
+      renderPlaylist(tab.dataset.playlist);
+    };
+  });
+  renderPlaylist('top10');
+
+  const reqModal = document.getElementById('req-modal');
+  document.getElementById('open-req').onclick = () => reqModal.classList.add('open');
+  document.getElementById('close-req').onclick = () => reqModal.classList.remove('open');
+  const reqAnon = document.getElementById('req-anon');
+  const reqUser = document.getElementById('req-user');
+  reqAnon.onchange = () => { reqUser.disabled = reqAnon.checked; reqUser.required = !reqAnon.checked; if (reqAnon.checked) reqUser.value = 'Anonymous'; };
+  document.getElementById('req-form').onsubmit = async (e) => {
+    e.preventDefault();
+    const s = document.getElementById('req-status'); s.textContent = 'Sending...';
+    const fd = new FormData(e.target);
+    if (reqAnon.checked) fd.set('tiktok_user', 'Anonymous');
+    const res = await fetch(e.target.action, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
+    s.textContent = res.ok ? 'Sent!' : 'Error';
+  };
+
+  const pcModal = document.getElementById('pc-modal');
+  document.getElementById('open-pc').onclick = () => pcModal.classList.add('open');
+  document.getElementById('close-pc').onclick = () => pcModal.classList.remove('open');
+  document.getElementById('pc-file').onchange = (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    document.getElementById('pc-stage').style.background = `center/cover no-repeat url(${URL.createObjectURL(f)})`;
+  };
+  function addSt(sym) {
+    const el = document.createElement('span');
+    el.textContent = sym;
+    el.style.cssText = 'position:absolute;top:85px;left:130px;font-size:24px;font-weight:700;cursor:pointer;';
+    document.getElementById('pc-stage').appendChild(el);
+  }
+</script>
+<script async src="https://www.tiktok.com/embed.js"></script>
+</body>
+</html>
