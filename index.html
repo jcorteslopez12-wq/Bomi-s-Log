@@ -20,6 +20,7 @@
   }
 
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0;
     padding: 18px 14px 32px;
@@ -36,7 +37,7 @@
     grid-template-columns: 76px minmax(0, 1fr);
     gap: 16px;
     align-items: center;
-    padding-bottom: 16px;
+    padding-bottom: 14px;
     border-bottom: 1px solid var(--rule-warm);
   }
   .avatar {
@@ -53,6 +54,14 @@
   }
   .deco-kicker { font-size: 10px; color: var(--cocoa-mid); text-transform: uppercase; letter-spacing: 0.08em; }
   .deco-title { margin: 2px 0 0; font-size: 15px; font-weight: 700; }
+
+  .index-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 0 14px;
+    border-bottom: 1px solid var(--rule);
+  }
 
   .chip, .chip:link, .chip:visited {
     appearance: none; text-decoration: none; font-size: 11px;
@@ -106,8 +115,7 @@
   .monitor { border: 1px solid var(--cocoa-mid); border-radius: 14px; overflow: hidden; background: var(--paper); }
   .monitor-top { padding: 6px 10px; font-size: 10px; background: var(--mint); display: flex; justify-content: space-between; }
   .monitor-screen {
-    position: relative;
-    aspect-ratio: 16 / 10;
+    position: relative; aspect-ratio: 16 / 10;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     padding: 0; text-align: center; font-size: 12px; color: var(--cocoa-mid);
     background: var(--paper); overflow: hidden;
@@ -185,8 +193,8 @@
   }
 
   .admin-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-  .admin-box { border: 1px solid var(--rule); border-radius: 14px; padding: 12px; background: var(--paper); margin-bottom: 10px; }
-  .admin-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+  .admin-box { border: 1px solid var(--rule); border-radius: 14px; padding: 12px; background: var(--paper); margin-bottom: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .admin-list { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
   .admin-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 8px; border: 1px dashed var(--rule-warm); border-radius: 10px; font-size: 11px; }
 
   .rev-sheet { background: var(--cream); border: 1.5px solid var(--cocoa); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
@@ -226,7 +234,7 @@
   }
 </style>
 </head>
-<body>
+<body id="top">
 
 <div class="wrap">
   <header class="header">
@@ -241,6 +249,16 @@
       <button type="button" class="chip solid" id="open-gallery">OPEN</button>
     </div>
   </header>
+
+  <nav class="index-nav" aria-label="Index">
+    <a class="chip" href="#top">Top</a>
+    <a class="chip" href="#reviews">Reviews</a>
+    <a class="chip" href="#player">MV Player</a>
+    <a class="chip" href="#playlist">Playlist</a>
+    <a class="chip" href="#stats">Stats</a>
+    <a class="chip" href="#favs">My Favs</a>
+    <button type="button" class="chip" id="nav-admin-btn">Admin Only</button>
+  </nav>
 
   <main class="columns">
     <div class="col">
@@ -318,14 +336,6 @@
     </div>
 
     <div class="col">
-      <section>
-        <h3 class="section-label">Jukebox</h3>
-        <div style="font-size:12px;">
-          <strong id="jukebox-title">On rotation</strong>
-          <div style="color:var(--cocoa-mid);font-size:11px;" id="jukebox-sub">TikTok K-pop picks</div>
-        </div>
-      </section>
-
       <section id="favs">
         <button type="button" class="fav-toggle" id="fav-toggle" aria-expanded="true">
           <span>My Favs</span><span id="fav-arrow">-</span>
@@ -423,10 +433,10 @@
 <script>
   const ADMIN_PASS = 'bomi2026';
   const KEYS = {
-    general: 'bomi_general_v1',
+    general: 'bomi_general_v2',
     reviews: 'bomi_reviews_v1',
     favs: 'bomi_favs_v1',
-    mvs: 'bomi_mvs_v2',
+    mvs: 'bomi_mvs_v3',
     gallery: 'bomi_gallery_v1',
     playlists: 'bomi_spotify_playlists_v1'
   };
@@ -437,9 +447,7 @@
   const DEFAULT_GENERAL = {
     name: 'Bomi',
     avatar: 'assets/hachiware-default.png',
-    tracksRated: '500+',
-    jukeboxTitle: 'On rotation',
-    jukeboxSub: 'TikTok K-pop picks'
+    tracksRated: '500+'
   };
 
   const DEFAULT_REVIEWS = [
@@ -465,9 +473,9 @@
       listId: 'PLFSbfecuhyV4',
       url: 'https://youtube.com/playlist?list=PLFSbfecuhyV4&si=OHMVutzy90RfPOo3',
       tracks: [
-        { title: 'Hollow', artist: 'Stray Kids' },
-        { title: 'Cosmic', artist: 'Red Velvet' },
-        { title: 'STUNNER', artist: 'Ten' }
+        { title: 'Hollow', artist: 'Stray Kids', videoId: '' },
+        { title: 'Cosmic', artist: 'Red Velvet', videoId: '' },
+        { title: 'STUNNER', artist: 'Ten', videoId: '' }
       ]
     },
     reviewed: {
@@ -475,9 +483,9 @@
       listId: 'PLQwiEDJG9W08nWAQbwh507ltxaD6YlZbG',
       url: 'https://youtube.com/playlist?list=PLQwiEDJG9W08nWAQbwh507ltxaD6YlZbG&si=rLpe_URcmWFXTp19',
       tracks: [
-        { title: 'Ruby', artist: 'Jennie' },
-        { title: 'Tilt', artist: 'Irene & Seulgi' },
-        { title: 'poppop', artist: 'NCT Wish' }
+        { title: 'Ruby', artist: 'Jennie', videoId: '' },
+        { title: 'Tilt', artist: 'Irene & Seulgi', videoId: '' },
+        { title: 'poppop', artist: 'NCT Wish', videoId: '' }
       ]
     },
     recs: {
@@ -485,9 +493,9 @@
       listId: 'PLbqsfrRlxVCk',
       url: 'https://youtube.com/playlist?list=PLbqsfrRlxVCk&si=_SpV4kEPUMBFP1XV',
       tracks: [
-        { title: 'Monstruo', artist: 'Cami' },
-        { title: 'Estrechez de corazón', artist: 'Los Prisioneros' },
-        { title: 'Air', artist: 'Yeji' }
+        { title: 'Monstruo', artist: 'Cami', videoId: '' },
+        { title: 'Estrechez de corazón', artist: 'Los Prisioneros', videoId: '' },
+        { title: 'Air', artist: 'Yeji', videoId: '' }
       ]
     }
   };
@@ -505,24 +513,33 @@
   let spotifyPlaylists = JSON.parse(localStorage.getItem(KEYS.playlists) || 'null') || [...DEFAULT_SPOTIFY];
   let currentPlIndex = 0;
 
+  function extractPlaylistId(rawUrl) {
+    try {
+      const u = new URL(rawUrl);
+      const listParam = u.searchParams.get('list');
+      if (listParam) return listParam.trim();
+    } catch (_) {}
+    return (rawUrl || '').trim();
+  }
+
   function applyGeneral() {
     document.getElementById('avatar-img').src = generalData.avatar || DEFAULT_GENERAL.avatar;
     document.getElementById('profile-pic').src = generalData.avatar || DEFAULT_GENERAL.avatar;
     document.getElementById('profile-name').textContent = generalData.name || 'Bomi';
     document.getElementById('stat-tracks').textContent = generalData.tracksRated || '500+';
-    document.getElementById('jukebox-title').textContent = generalData.jukeboxTitle || 'On rotation';
-    document.getElementById('jukebox-sub').textContent = generalData.jukeboxSub || 'TikTok K-pop picks';
   }
   applyGeneral();
 
   const passModal = document.getElementById('pass-modal');
   const adminModal = document.getElementById('admin-modal');
-  document.getElementById('secret-admin').onclick = () => {
+  const openAdminAccess = () => {
     if (isAdmin) { renderAdminPanel(); adminModal.classList.add('open'); return; }
     document.getElementById('pass-msg').textContent = '';
     document.getElementById('pass-input').value = '';
     passModal.classList.add('open');
   };
+  document.getElementById('secret-admin').onclick = openAdminAccess;
+  document.getElementById('nav-admin-btn').onclick = openAdminAccess;
   document.getElementById('close-pass').onclick = () => passModal.classList.remove('open');
   document.getElementById('close-admin').onclick = () => adminModal.classList.remove('open');
   document.getElementById('lock-admin').onclick = () => {
@@ -553,8 +570,6 @@
           <input type="text" id="g-name" value="${generalData.name}" placeholder="Profile name" required>
           <input type="url" id="g-avatar" value="${generalData.avatar}" placeholder="Avatar image URL" required>
           <input type="text" id="g-tracks" value="${generalData.tracksRated}" placeholder="Tracks rated (e.g. 500+)" required>
-          <input type="text" id="g-jb-t" value="${generalData.jukeboxTitle}" placeholder="Jukebox title" required>
-          <input type="text" id="g-jb-s" value="${generalData.jukeboxSub}" placeholder="Jukebox subtitle" required>
           <button type="submit" class="chip solid">Save general</button>
         </form>`;
       document.getElementById('adm-gen-form').onsubmit = (e) => {
@@ -562,9 +577,7 @@
         generalData = {
           name: document.getElementById('g-name').value.trim(),
           avatar: document.getElementById('g-avatar').value.trim(),
-          tracksRated: document.getElementById('g-tracks').value.trim(),
-          jukeboxTitle: document.getElementById('g-jb-t').value.trim(),
-          jukeboxSub: document.getElementById('g-jb-s').value.trim()
+          tracksRated: document.getElementById('g-tracks').value.trim()
         };
         localStorage.setItem(KEYS.general, JSON.stringify(generalData));
         applyGeneral();
@@ -652,10 +665,22 @@
 
     if (activeAdminTab === 'mvs') {
       box.innerHTML = `
+        <form class="admin-box" id="adm-mv-url-form">
+          <strong>Playlist links</strong>
+          <select id="mv-url-cat">
+            <option value="top10">Top 10</option>
+            <option value="reviewed">Reviewed</option>
+            <option value="recs">Recs</option>
+          </select>
+          <input type="url" id="mv-url-input" value="${mvsData.top10.url || ''}" placeholder="YouTube playlist URL" required>
+          <button type="submit" class="chip solid">Update playlist link</button>
+        </form>
         <form class="admin-box" id="adm-mv-form">
+          <strong>Next clips</strong>
           <select id="mv-cat"><option value="top10">Top 10</option><option value="reviewed">Reviewed</option><option value="recs">Recs</option></select>
           <input type="text" id="mv-title" placeholder="Clip title" required>
           <input type="text" id="mv-artist" placeholder="Artist" required>
+          <input type="text" id="mv-vid" placeholder="YouTube videoId (optional)">
           <button type="submit" class="chip solid">Add clip</button>
         </form>
         ${Object.keys(mvsData).map((cat) => `
@@ -664,10 +689,26 @@
               <div class="admin-row"><span>${t.title} — ${t.artist}</span><button type="button" class="chip" onclick="admDelMv('${cat}',${i})">x</button></div>
             `).join('')}</div>
           </div>`).join('')}`;
+      const urlCatSel = document.getElementById('mv-url-cat');
+      const urlInput = document.getElementById('mv-url-input');
+      urlCatSel.onchange = () => { urlInput.value = mvsData[urlCatSel.value]?.url || ''; };
+      document.getElementById('adm-mv-url-form').onsubmit = (e) => {
+        e.preventDefault();
+        const cat = urlCatSel.value;
+        const rawUrl = urlInput.value.trim();
+        mvsData[cat].url = rawUrl;
+        mvsData[cat].listId = extractPlaylistId(rawUrl);
+        localStorage.setItem(KEYS.mvs, JSON.stringify(mvsData));
+        renderPlaylist(activeMvKey, 0, false);
+      };
       document.getElementById('adm-mv-form').onsubmit = (e) => {
         e.preventDefault();
         const cat = document.getElementById('mv-cat').value;
-        mvsData[cat].tracks.push({ title: document.getElementById('mv-title').value.trim(), artist: document.getElementById('mv-artist').value.trim() });
+        mvsData[cat].tracks.push({
+          title: document.getElementById('mv-title').value.trim(),
+          artist: document.getElementById('mv-artist').value.trim(),
+          videoId: document.getElementById('mv-vid').value.trim()
+        });
         localStorage.setItem(KEYS.mvs, JSON.stringify(mvsData));
         renderPlaylist(activeMvKey); renderAdminPanel();
       };
@@ -678,7 +719,7 @@
     box.innerHTML = `
       <div class="admin-box">
         <textarea id="json-dump" rows="10" style="width:100%;font-size:10px;">${dump}</textarea>
-        <div style="display:flex;gap:6px;margin-top:8px;">
+        <div style="display:flex;gap:6px;margin-top:4px;">
           <button type="button" class="chip solid" id="json-import">Import JSON</button>
           <button type="button" class="chip" id="json-reset">Reset defaults</button>
         </div>
@@ -855,41 +896,45 @@
   const monitorScreen = document.getElementById('monitor-screen');
   let activeMvKey = 'top10';
 
-  function buildYtEmbedUrl(listId, index = 0, autoplay = false) {
-    const params = new URLSearchParams({
-      list: listId,
+  function buildYtSrc(data, track, index, autoplay) {
+    if (track && track.videoId) {
+      const p = new URLSearchParams({ autoplay: autoplay ? '1' : '0' });
+      if (data.listId) p.set('list', data.listId);
+      return `https://www.youtube.com/embed/${track.videoId}?${p.toString()}`;
+    }
+    const p = new URLSearchParams({
+      list: data.listId,
       listType: 'playlist',
       index: String(index),
       autoplay: autoplay ? '1' : '0'
     });
-    return `https://www.youtube.com/embed/videoseries?${params.toString()}`;
+    return `https://www.youtube.com/embed/videoseries?${p.toString()}`;
   }
 
   function renderPlaylist(key, trackIndex = 0, autoplay = false) {
     activeMvKey = key;
     const data = mvsData[key] || DEFAULT_MVS[key];
-    const listId = data.listId || DEFAULT_MVS[key]?.listId || '';
+    const tracks = data.tracks || [];
+    const current = tracks[trackIndex] || tracks[0];
     const plUrl = data.url || DEFAULT_MVS[key]?.url || '#';
 
     document.getElementById('pl-label').textContent = data.label;
-    monitorScreen.innerHTML = listId
-      ? `<iframe class="monitor-frame" src="${buildYtEmbedUrl(listId, trackIndex, autoplay)}" title="${data.label}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>`
+    monitorScreen.innerHTML = data.listId
+      ? `<iframe class="monitor-frame" src="${buildYtSrc(data, current, trackIndex, autoplay)}" title="${data.label}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>`
       : `<strong id="pl-title">Select a clip from Next</strong><span id="pl-artist"></span>`;
 
     queueList.innerHTML = '';
-    (data.tracks || []).forEach((t, i) => {
+    tracks.forEach((t, i) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'queue-btn' + (i === trackIndex ? ' playing' : '');
       b.innerHTML = `<span class="dot-thumb"></span><span><strong>${t.title}</strong><br><small>${t.artist}</small></span>`;
-      b.onclick = () => {
-        renderPlaylist(key, i, true);
-        document.getElementById('pl-status').innerHTML = `Playing ${i + 1}/${data.tracks.length} · <a href="${plUrl}" target="_blank" rel="noopener">YouTube</a>`;
-      };
+      b.onclick = () => renderPlaylist(key, i, true);
       queueList.appendChild(b);
     });
 
-    document.getElementById('pl-status').innerHTML = `${data.label} · <a href="${plUrl}" target="_blank" rel="noopener">Open playlist</a>`;
+    const label = current ? `${current.title} — ${current.artist}` : data.label;
+    document.getElementById('pl-status').innerHTML = `${label} · <a href="${plUrl}" target="_blank" rel="noopener">Playlist</a>`;
   }
 
   document.querySelectorAll('.tab').forEach((tab) => {
